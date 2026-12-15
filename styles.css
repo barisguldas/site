@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Koyu Aurora & Sadece Renkli İkonlu Kişisel Bağlantı Sayfası
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #050711;
+  --text-primary: #f8fafc;
+  --text-secondary: rgba(203, 213, 225, 0.64);
+  --text-muted: rgba(148, 163, 184, 0.44);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Animasyonlu Aurora Arka Planı (İmleç takibi olmadan doğal akış)
+   ========================================================================== */
+
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 60% at 50% -10%, rgba(30, 41, 92, 0.45), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(15, 23, 52, 0.6), transparent 75%),
+    var(--bg-deep);
+}
+
+#aurora-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+.aurora-orb--1 {
+  width: min(56vw, 680px);
+  height: min(56vw, 680px);
+  top: -16%;
+  left: -8%;
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.26) 0%,
+    rgba(6, 182, 212, 0.13) 45%,
+    transparent 72%
+  );
+  animation: orbDriftOne 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb--2 {
+  width: min(60vw, 740px);
+  height: min(60vw, 740px);
+  top: 12%;
+  right: -12%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.28) 0%,
+    rgba(139, 92, 246, 0.15) 48%,
+    transparent 72%
+  );
+  animation: orbDriftTwo 26s ease-in-out infinite alternate;
+}
+
+.aurora-orb--3 {
+  width: min(52vw, 620px);
+  height: min(52vw, 620px);
+  bottom: -18%;
+  left: 24%;
+  background: radial-gradient(
+    circle,
+    rgba(236, 72, 153, 0.18) 0%,
+    rgba(59, 130, 246, 0.14) 50%,
+    transparent 72%
+  );
+  animation: orbDriftThree 24s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(12vw, 9vh, 0) scale(1.14);
+  }
+}
+
+@keyframes orbDriftTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-14vw, 11vh, 0) scale(0.94);
+  }
+}
+
+@keyframes orbDriftThree {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(9vw, -10vh, 0) scale(1.16);
+  }
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 35%,
+    rgba(3, 5, 12, 0.62) 100%
+  );
+}
+
+.bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Ana Sahne — Sayfa Ortasında Hizalı Yerleşim
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ==========================================================================
+   Profil Başlığı
+   ========================================================================== */
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.2rem, 5vh, 3.2rem);
+  animation: fadeRise 0.8s var(--ease-out-expo) both;
+}
+
+.profile-name {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.32;
+  padding-block: 0.06em 0.16em;
+  background: linear-gradient(180deg, #ffffff 25%, rgba(203, 213, 225, 0.82) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+.profile-bio {
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 38ch;
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Yan Yana Sıralanan Kutusuz Renkli İkonlar
+   ========================================================================== */
+
+.links-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.65rem, 4.2vw, 3.25rem);
+  padding-bottom: 1.5rem;
+}
+
+.icon-link {
+  --glow-rgb: 167, 139, 250;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  text-decoration: none;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    translate 0.35s var(--ease-out-expo),
+    scale 0.35s var(--ease-out-expo),
+    filter 0.35s ease;
+  filter: drop-shadow(0 4px 12px rgba(var(--glow-rgb), 0.25));
+  animation: fadeRise 0.75s var(--ease-out-expo) both;
+  animation-delay: calc(0.1s + var(--i, 0) * 0.065s);
+}
+
+.icon-link[data-platform="github"] {
+  --glow-rgb: 167, 139, 250;
+}
+
+.icon-link[data-platform="linkedin"] {
+  --glow-rgb: 56, 189, 248;
+}
+
+.icon-link[data-platform="instagram"] {
+  --glow-rgb: 236, 72, 153;
+}
+
+.icon-link[data-platform="email"] {
+  --glow-rgb: 16, 185, 129;
+}
+
+.icon-link[data-platform="cv"] {
+  --glow-rgb: 245, 158, 11;
+}
+
+.icon-link svg {
+  width: clamp(38px, 4.4vw, 48px);
+  height: clamp(38px, 4.4vw, 48px);
+  display: block;
+}
+
+.icon-link:hover,
+.icon-link:focus-visible {
+  translate: 0 -6px;
+  scale: 1.18;
+  filter: drop-shadow(0 8px 22px rgba(var(--glow-rgb), 0.65));
+}
+
+.icon-link:active {
+  translate: 0 -2px;
+  scale: 1.08;
+}
+
+.icon-link:focus-visible {
+  outline: 2px solid rgb(var(--glow-rgb));
+  outline-offset: 6px;
+}
+
+/* İkon üzerine gelince altta kutusuz, sade metin etiketi */
+.icon-label {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 50%;
+  translate: -50% 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(241, 245, 249, 0.88);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s var(--ease-out-expo);
+}
+
+.icon-link:hover .icon-label,
+.icon-link:focus-visible .icon-label {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* ==========================================================================
+   E-posta Altındaki Kutusuz "Kopyala" Seçeneği
+   ========================================================================== */
+
+.icon-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeRise 0.75s var(--ease-out-expo) both;
+  animation-delay: calc(0.1s + var(--i, 0) * 0.065s);
+}
+
+.icon-item .icon-link {
+  animation: none;
+}
+
+.icon-item:hover .icon-link,
+.icon-item:focus-within .icon-link {
+  translate: 0 -6px;
+  scale: 1.18;
+  filter: drop-shadow(0 8px 22px rgba(16, 185, 129, 0.65));
+}
+
+.email-hover-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 4px;
+  padding-top: 0.42rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s var(--ease-out-expo);
+}
+
+.icon-item:hover .email-hover-menu,
+.icon-item:focus-within .email-hover-menu,
+.email-hover-menu.is-copied {
+  opacity: 1;
+  translate: -50% 0;
+  pointer-events: auto;
+}
+
+.email-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(241, 245, 249, 0.88);
+  white-space: nowrap;
+}
+
+.email-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.45rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #34d399;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  scale: 1;
+  transition:
+    color 0.2s ease,
+    scale 0.25s var(--ease-out-expo),
+    filter 0.25s ease;
+}
+
+.email-copy-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.email-copy-btn .icon-check {
+  display: none;
+}
+
+.email-copy-btn.is-copied .icon-copy {
+  display: none;
+}
+
+.email-copy-btn.is-copied .icon-check {
+  display: block;
+}
+
+.email-copy-btn:hover,
+.email-copy-btn:focus-visible {
+  color: #a7f3d0;
+  scale: 1.07;
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.6));
+}
+
+.email-copy-btn:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 3px;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ==========================================================================
+   Azaltılmış Hareket (Erişilebilirlik) Desteği
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb,
+  .profile,
+  .icon-link,
+  .icon-item {
+    animation: none !important;
+  }
+
+  .icon-link,
+  .icon-label,
+  .email-hover-menu,
+  .email-copy-btn {
+    transition: none !important;
+  }
+
+  .icon-link:hover,
+  .icon-link:focus-visible,
+  .icon-item:hover .icon-link,
+  .icon-item:focus-within .icon-link {
+    translate: none;
+    scale: 1;
+  }
+}

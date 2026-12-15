@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="term-bg" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#172046" />
+      <stop offset="65%" stop-color="#090d1d" />
+      <stop offset="100%" stop-color="#050711" />
+    </radialGradient>
+    <linearGradient id="term-rim" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="chevron-grad" gradientUnits="userSpaceOnUse" x1="14" y1="19" x2="31" y2="45">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cursor-grad" gradientUnits="userSpaceOnUse" x1="34" y1="43.5" x2="50" y2="43.5">
+      <stop offset="0%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Koyu Terminal Rozet Zemini -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#term-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="url(#term-rim)" stroke-width="1.6" stroke-opacity="0.55" />
+
+  <!-- Yumuşak Fosfor Işıltısı (Alt Katman) -->
+  <path
+    d="M15 20.5 L29.5 32 L15 43.5"
+    fill="none"
+    stroke="url(#chevron-grad)"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-opacity="0.18"
+  />
+  <path
+    d="M35 43.5 L49 43.5"
+    fill="none"
+    stroke="url(#cursor-grad)"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-opacity="0.2"
+  />
+
+  <!-- Net '>' Terminal İşareti -->
+  <path
+    d="M15 20.5 L29.5 32 L15 43.5"
+    fill="none"
+    stroke="url(#chevron-grad)"
+    stroke-width="5.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Net '_' Terminal İmleci -->
+  <path
+    d="M35 43.5 L49 43.5"
+    fill="none"
+    stroke="url(#cursor-grad)"
+    stroke-width="5.8"
+    stroke-linecap="round"
+  />
+</svg>
